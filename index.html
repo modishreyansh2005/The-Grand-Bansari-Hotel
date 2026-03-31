@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Grand Bansari Hotel — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:rgba(201,168,76,.25);--gold-dark:#8B6914;
+  --cream:#FAF6EE;--ivory:#F5EDD8;--brown:#3B2A14;--brown-mid:#5A3E1B;--brown-light:#6B4C26;
+  --red:#8B1A1A;--white:#fff;--muted:#9A7A50;
+  --shadow-sm:0 2px 8px rgba(59,42,20,.10);--shadow-md:0 4px 20px rgba(59,42,20,.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);font-family:'Lato',sans-serif;color:var(--brown);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── HEADER ── */
+#hdr{background:var(--brown);text-align:center;padding:16px 14px 12px;position:sticky;top:0;z-index:300;box-shadow:0 2px 14px rgba(0,0,0,.3)}
+.hdr-orn{color:var(--gold);font-size:.7rem;letter-spacing:8px;opacity:.7;margin-bottom:3px}
+.hdr-t{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,6vw,2rem);font-weight:700;color:var(--gold-light);line-height:1.15;letter-spacing:1px}
+.hdr-sub{font-size:clamp(.58rem,2.4vw,.7rem);letter-spacing:4px;color:rgba(250,246,238,.6);text-transform:uppercase;margin-top:2px}
+.hdr-cui{margin-top:4px;font-size:clamp(.62rem,2.4vw,.72rem);color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-style:italic}
+.hdr-gst{margin-top:4px;font-size:.6rem;color:rgba(250,246,238,.38);letter-spacing:.4px}
+
+/* ── SEARCH ── */
+#srch{background:var(--ivory);padding:9px 12px;position:sticky;z-index:290;border-bottom:1px solid var(--gold-dim)}
+.srch-inner{position:relative;max-width:560px;margin:0 auto}
+.srch-inner svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:var(--gold-dark);stroke-width:2;pointer-events:none}
+#srch input{width:100%;padding:9px 12px 9px 36px;border:1.5px solid var(--gold);border-radius:100px;background:var(--white);font-family:'Lato',sans-serif;font-size:.88rem;color:var(--brown);outline:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+#srch input:focus{border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(201,168,76,.14)}
+#srch input::placeholder{color:#B09060;font-size:.82rem}
+
+/* ── DESKTOP TABS ── */
+#dtabs{background:var(--white);display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;z-index:280;border-bottom:2px solid var(--ivory);box-shadow:0 2px 8px rgba(59,42,20,.06)}
+#dtabs::-webkit-scrollbar{display:none}
+.dtab{flex-shrink:0;padding:11px 12px;font-family:'Cormorant Garamond',serif;font-size:clamp(.8rem,3vw,.9rem);font-weight:500;color:var(--brown-light);background:none;border:none;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;transition:color .18s,border-color .18s;touch-action:manipulation}
+.dtab:active{background:rgba(201,168,76,.07)}
+.dtab.on{color:var(--gold-dark);border-bottom-color:var(--gold);font-weight:700}
+
+/* ── MAIN ── */
+#main{max-width:680px;margin:0 auto;padding:14px 10px 72px}
+
+/* ── SECTION ── */
+.cat-sec{margin-bottom:26px;animation:fu .3s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cat-hdr{display:flex;align-items:center;gap:9px;margin-bottom:9px;padding:0 2px}
+.cat-ico{font-size:.95rem;flex-shrink:0}
+.cat-ttl{font-family:'Playfair Display',serif;font-size:clamp(.95rem,4vw,1.15rem);font-weight:600;color:var(--brown);white-space:nowrap}
+.cat-line{flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);opacity:.4;min-width:12px}
+
+/* ── ITEM ── */
+.grid{display:flex;flex-direction:column;gap:2px}
+.item{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;background:var(--white);border-radius:7px;border:1px solid transparent;min-height:48px;gap:9px;transition:background .15s,box-shadow .15s}
+@media(hover:hover){.item:hover{background:#FFFBF2;border-color:var(--gold-dim);box-shadow:var(--shadow-sm)}}
+.item-l{flex:1;min-width:0}
+.item-nr{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.vd{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #2E7D32;background:#4CAF50;flex-shrink:0}
+.iname{font-family:'Cormorant Garamond',serif;font-size:clamp(.92rem,3.4vw,1.02rem);font-weight:500;color:var(--brown);line-height:1.35;word-break:break-word}
+.idesc{font-size:.7rem;color:var(--muted);margin-top:2px;font-style:italic;line-height:1.3}
+.iprice{font-family:'Playfair Display',serif;font-size:clamp(.92rem,3.4vw,1rem);font-weight:700;color:var(--red);white-space:nowrap;text-align:right;flex-shrink:0;min-width:44px}
+.iprice::before{content:'₹';font-size:.76em;opacity:.72;margin-right:1px}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-family:'Lato',sans-serif;font-size:.54rem;font-weight:700;letter-spacing:.8px;padding:2px 5px;border-radius:20px;text-transform:uppercase;flex-shrink:0}
+.bsp{background:var(--gold);color:var(--brown)}
+.bnew{background:var(--red);color:#fff}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:52px 20px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:1px}
+
+/* ── MOBILE BOTTOM NAV ── */
+#bnav{display:none}
+@media(max-width:600px){
+  #bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--brown);border-top:1px solid rgba(201,168,76,.28);z-index:350;padding:7px 2px calc(7px + env(safe-area-inset-bottom));gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 -4px 18px rgba(0,0,0,.28)}
+  #bnav::-webkit-scrollbar{display:none}
+  .btab{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 9px;cursor:pointer;border-radius:7px;touch-action:manipulation;transition:background .15s}
+  .btab:active{background:rgba(201,168,76,.14)}
+  .bico{font-size:1.05rem}
+  .blbl{font-size:.52rem;color:rgba(250,246,238,.5);white-space:nowrap;letter-spacing:.3px;max-width:54px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+  .btab.on .bico,.btab.on .blbl{color:var(--gold-light)}
+  #dtabs{display:none!important}
+  #main{padding-bottom:90px}
+}
+
+/* ── FOOTER ── */
+footer{background:var(--brown);color:var(--cream);text-align:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.flogo{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gold-light);margin-bottom:4px}
+footer p{font-size:.64rem;opacity:.5;margin-top:3px}
+
+/* ── SCROLL TOP ── */
+#stb{display:none;position:fixed;bottom:80px;right:14px;width:38px;height:38px;background:var(--brown);border:1.5px solid var(--gold-dim);border-radius:50%;color:var(--gold);font-size:1rem;cursor:pointer;align-items:center;justify-content:center;box-shadow:var(--shadow-md);z-index:260;transition:opacity .2s}
+#stb.vis{display:flex}
+@media(min-width:601px){#stb{bottom:20px}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="hdr-orn">✦ &nbsp;✦ &nbsp;✦</div>
+  <div class="hdr-t">The Grand Bansari Hotel</div>
+  <div class="hdr-sub">Pure Vegetarian Restaurant</div>
+  <div class="hdr-cui">Authentic Indian Cuisine</div>
+  <div class="hdr-gst">All prices subject to 5% GST Extra</div>
+</header>
+
+<div id="srch">
+  <div class="srch-inner">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+    <input type="search" id="si" placeholder="Search dishes…" autocomplete="off" autocorrect="off" spellcheck="false"/>
+  </div>
+</div>
+
+<div id="dtabs"></div>
+<main id="main"></main>
+
+<footer>
+  <div class="flogo">The Grand Bansari Hotel</div>
+  <p>Pure Vegetarian · Authentic Flavours · Warm Hospitality</p>
+  <p>All prices subject to 5% GST Extra</p>
+</footer>
+
+<div id="bnav"></div>
+<button id="stb" aria-label="Top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const D=[
+  {id:"starter",n:"Starter",ic:"🍢",items:[
+    {n:"Paneer Tikka Dry",p:190},{n:"Paneer Malai Tikka",p:190},{n:"Paneer Mini Tikka",p:190},
+    {n:"Mushroom Tikka",p:190},{n:"Hara Bhara Kabab",p:170},{n:"Corn Kabab",p:170},
+    {n:"Veg Seekh Kabab",p:170},{n:"Cheese Kabab",p:210},{n:"Rajo Kabab",p:170}
+  ]},
+  {id:"salad",n:"Salad · Papad · Raita",ic:"🥗",items:[
+    {n:"Roasted Papad",p:15},{n:"Fried Papad",p:20},{n:"Masala Papad",p:40},
+    {n:"Cheese Masala Papad",p:50},{n:"Green Salad",p:50},{n:"Russian Salad",p:80},
+    {n:"Kachumber Salad",p:50},{n:"Plain Curd",p:40},{n:"Pineapple Raita",p:60},
+    {n:"Choice of Raita",p:70,d:"Onion, Cucumber, Boondi, Mix Veg"},
+    {n:"Fruit Raita",p:80},{n:"Masala Butter Milk",p:25}
+  ]},
+  {id:"baked",n:"Baked Dishes",ic:"🫕",items:[
+    {n:"Veg Au Gratin",p:180},{n:"Baked Veg Macaroni",p:180},{n:"Baked Veg with Pineapple",p:180}
+  ]},
+  {id:"sizzler",n:"Sizzler",ic:"🔥",items:[
+    {n:"Bansari Sp Sizzler",p:285,b:"sp"},{n:"Veg Mix Grill Sizzler",p:275},
+    {n:"Paneer Stick Sizzler",p:275},{n:"Chinese Sizzler",p:250}
+  ]},
+  {id:"kofta",n:"Kofta & Korma",ic:"🍛",items:[
+    {n:"Chinese Kofta",p:180},{n:"Nargishi Kofta",p:175},{n:"Kashmiri Kofta (Sweet)",p:175},
+    {n:"Kadai Kofta",p:175},{n:"Dum Kofta",p:175}
+  ]},
+  {id:"sabji",n:"Sabjiyo ki Bahar",ic:"🌿",items:[
+    {n:"Bansari Sp Veg",p:180,b:"sp"},{n:"Methi Mutter Malai (Sweet)",p:175},
+    {n:"Navratan Korma (Sweet)",p:175},{n:"Veg Tikenge",p:175},{n:"Veg Hungama",p:175},
+    {n:"Veg Angara",p:170},{n:"Veg Jwalamukhi",p:160},{n:"Veg Ratlami",p:170},
+    {n:"Veg Sil Sila",p:170},{n:"Veg Lahori",p:170},{n:"Veg Diwani Handi",p:170},
+    {n:"Veg Toorani",p:170},{n:"Veg Hyderabadi",p:170},{n:"Veg Lumaiya",p:170},
+    {n:"Veg Maharaja",p:170},{n:"Veg Jaipur",p:165},{n:"Veg Kolhapuri",p:185},
+    {n:"Veg Handi",p:165},{n:"Veg Kadai",p:165},{n:"Veg Balt",p:165},
+    {n:"Veg Tawa Masala",p:165},{n:"Veg Makhani Masala",p:165},
+    {n:"Baby Corn Masala",p:165},{n:"Mushroom Masala",p:165},{n:"Corn Masala",p:165},
+    {n:"Mix Veg",p:160},{n:"Plain Palak / Aloo Palak",p:120},{n:"Aloo Mutter",p:120}
+  ]},
+  {id:"kathiyawadi",n:"Kathiyawadi",ic:"🌶️",items:[
+    {n:"Kathiyawadi Mix Veg",p:160},{n:"Vagharelo Batato",p:160},{n:"Sariwo ki Shaak",p:140},
+    {n:"Bhindi Masala",p:140},{n:"Baigan Bharta",p:140},{n:"Lasaniya Batata",p:140},
+    {n:"Baigan Aloo",p:140},{n:"Sukhi Bhaji",p:140},{n:"Jeera Aloo",p:120},
+    {n:"Aloo Gobhi",p:140},{n:"Anaroshi ki Chatni",p:120},{n:"Sev Tomato",p:120},
+    {n:"Dudham Sev",p:120},{n:"Moong Masala",p:130},{n:"Masala Khichdi",p:120},
+    {n:"Kadhi Punjabi",p:120},{n:"Dahi Fry",p:120}
+  ]},
+  {id:"dal",n:"Dal & More",ic:"🫙",items:[
+    {n:"Ghatta Masala",p:120},{n:"Dum Aloo Punjabi",p:120},
+    {n:"Dum Aloo Kashmiri (Sweet)",p:130},{n:"Dahi Fry",p:110},
+    {n:"Dal Tadka",p:120},{n:"Dal Fry Butter",p:120},{n:"Dal Kolhapuri",p:120}
+  ]},
+  {id:"chapati",n:"Chapati & Breads",ic:"🫓",items:[
+    {n:"Plain Tawa Roti",p:12},{n:"Butter Tawa Roti",p:15},{n:"Tawa Plain Paratha",p:25},
+    {n:"Tawa Butter Paratha",p:35},{n:"Makki ki Roti",p:45},{n:"Bajre ki Roti",p:45},
+    {n:"Tawa Aloo Paratha",p:75}
+  ]},
+  {id:"spPunjabi",n:"Sp. Punjabi Dish",ic:"👑",items:[
+    {n:"Paneer Baramati",p:280},{n:"Paneer Rajwadi",p:280},
+    {n:"Paneer Bagdadi",p:280},{n:"Paneer Kuryan",p:280}
+  ]}
+];
+
+function badge(b){
+  if(b==='sp') return '<span class="badge bsp">Chef\'s Pick</span>';
+  if(b==='new') return '<span class="badge bnew">New</span>';
+  return '';
+}
+
+function renderMain(data){
+  const el=document.getElementById('main');
+  if(!data.length){el.innerHTML='<div class="empty">✦ No dishes found ✦</div>';return;}
+  el.innerHTML=data.map((c,i)=>`
+    <section class="cat-sec" id="sec-${c.id}" style="animation-delay:${i*.04}s">
+      <div class="cat-hdr"><span class="cat-ico">${c.ic}</span><span class="cat-ttl">${c.n}</span><div class="cat-line"></div></div>
+      <div class="grid">${c.items.map(it=>`
+        <div class="item">
+          <div class="item-l">
+            <div class="item-nr"><span class="vd"></span><span class="iname">${it.n}</span>${badge(it.b)}</div>
+            ${it.d?`<div class="idesc">${it.d}</div>`:''}
+          </div>
+          <div class="iprice">${it.p}</div>
+        </div>`).join('')}
+      </div>
+    </section>`).join('');
+}
+
+function renderDTabs(data){
+  document.getElementById('dtabs').innerHTML=data.map((c,i)=>
+    `<button class="dtab${i===0?' on':''}" data-id="${c.id}" onclick="goTo('${c.id}',this,false)">${c.ic} ${c.n}</button>`
+  ).join('');
+}
+
+function renderBNav(data){
+  document.getElementById('bnav').innerHTML=data.map((c,i)=>
+    `<div class="btab${i===0?' on':''}" data-id="${c.id}" onclick="goTo('${c.id}',this,true)">
+      <span class="bico">${c.ic}</span>
+      <span class="blbl">${c.n.split('·')[0].trim()}</span>
+    </div>`
+  ).join('');
+}
+
+function renderAll(data){
+  renderMain(data);
+  renderDTabs(data);
+  renderBNav(data);
+  updateOffsets();
+}
+
+function goTo(id, el, isMobile){
+  const sec=document.getElementById('sec-'+id);
+  if(!sec)return;
+  const hh=document.getElementById('hdr').offsetHeight;
+  const sh=document.getElementById('srch').offsetHeight;
+  const th=isMobile?0:document.getElementById('dtabs').offsetHeight;
+  const y=sec.getBoundingClientRect().top+window.pageYOffset-(hh+sh+th+6);
+  window.scrollTo({top:y,behavior:'smooth'});
+  const sel=isMobile?'.btab':'.dtab';
+  document.querySelectorAll(sel).forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+document.getElementById('si').addEventListener('input',function(){
+  const q=this.value.toLowerCase().trim();
+  if(!q){renderAll(D);return;}
+  const f=D.map(c=>({...c,items:c.items.filter(it=>it.n.toLowerCase().includes(q))})).filter(c=>c.items.length);
+  renderAll(f);
+});
+
+function updateOffsets(){
+  const hh=document.getElementById('hdr').offsetHeight;
+  const sh=document.getElementById('srch').offsetHeight;
+  const dt=document.getElementById('dtabs');
+  document.getElementById('srch').style.top=hh+'px';
+  dt.style.top=(hh+sh)+'px';
+}
+
+let tk=false;
+window.addEventListener('scroll',()=>{
+  if(!tk){
+    requestAnimationFrame(()=>{
+      // scroll-top button
+      document.getElementById('stb').classList.toggle('vis',pageYOffset>280);
+      // active tab
+      const secs=document.querySelectorAll('.cat-sec');
+      const hh=document.getElementById('hdr').offsetHeight;
+      const sh=document.getElementById('srch').offsetHeight;
+      const dth=document.getElementById('dtabs').offsetHeight;
+      const thresh=hh+sh+dth+30;
+      let cur=0;
+      secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=thresh)cur=i;});
+      document.querySelectorAll('.dtab').forEach((t,i)=>{
+        t.classList.toggle('on',i===cur);
+        if(i===cur)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+      });
+      document.querySelectorAll('.btab').forEach((t,i)=>{
+        t.classList.toggle('on',i===cur);
+        if(i===cur)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+      });
+      tk=false;
+    });
+    tk=true;
+  }
+},{passive:true});
+
+renderAll(D);
+requestAnimationFrame(updateOffsets);
+window.addEventListener('resize',updateOffsets,{passive:true});
+</script>
+</body>
+</html>
