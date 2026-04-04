@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand Bansari Hotel — QR Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<!-- QR Code library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:rgba(201,168,76,.2);
+  --brown:#3B2A14;--brown-light:#6B4C26;--cream:#FAF6EE;--ivory:#F5EDD8;
+  --red:#8B1A1A;--white:#fff;
+}
+body{
+  background:linear-gradient(135deg,#2A1A08 0%,#3B2A14 50%,#2A1A08 100%);
+  min-height:100vh;font-family:'Lato',sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:20px 16px 40px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── PAGE HEADING ── */
+.page-title{
+  font-family:'Playfair Display',serif;font-size:clamp(.75rem,2.5vw,.95rem);
+  color:rgba(232,201,122,.55);letter-spacing:6px;text-transform:uppercase;
+  margin-bottom:24px;text-align:center;
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--cream);border-radius:20px;
+  max-width:440px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(201,168,76,.3);
+  overflow:hidden;
+}
+
+/* CARD TOP BAND */
+.card-top{
+  background:var(--brown);padding:22px 20px 18px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.card-top::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(201,168,76,.04) 8px,rgba(201,168,76,.04) 16px);
+}
+.ct-orn{color:var(--gold);font-size:.65rem;letter-spacing:10px;opacity:.65;margin-bottom:5px;position:relative}
+.ct-title{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,5vw,1.75rem);font-weight:700;color:var(--gold-light);line-height:1.15;position:relative}
+.ct-sub{font-size:clamp(.58rem,2vw,.68rem);letter-spacing:4px;color:rgba(250,246,238,.55);text-transform:uppercase;margin-top:3px;position:relative}
+.ct-tagline{margin-top:6px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.72rem,2.5vw,.82rem);color:var(--gold);letter-spacing:2px;position:relative}
+
+/* GOLD DIVIDER */
+.gold-div{
+  display:flex;align-items:center;gap:10px;padding:0 20px;margin:18px 0 14px;
+}
+.gold-div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.gold-div-dot{color:var(--gold);font-size:.7rem;letter-spacing:4px;white-space:nowrap}
+
+/* QR SECTION */
+.qr-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:0 24px 18px;
+}
+.qr-border{
+  background:var(--white);
+  border:3px solid var(--gold);border-radius:16px;
+  padding:14px;
+  box-shadow:0 4px 20px rgba(59,42,20,.15),inset 0 0 0 1px rgba(201,168,76,.15);
+  position:relative;
+}
+/* Corner ornaments on QR box */
+.qr-border::before,.qr-border::after{
+  content:'✦';position:absolute;color:var(--gold);font-size:.7rem;opacity:.6;
+}
+.qr-border::before{top:5px;left:8px}
+.qr-border::after{bottom:5px;right:8px}
+#qrcode{display:block}
+#qrcode canvas,#qrcode img{border-radius:6px;display:block}
+
+.scan-label{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(.9rem,3vw,1rem);
+  color:var(--brown-light);letter-spacing:2px;text-align:center;font-style:italic;
+}
+.url-pill{
+  background:var(--brown);color:var(--gold-light);
+  font-size:clamp(.62rem,2.2vw,.72rem);letter-spacing:.5px;
+  padding:5px 14px;border-radius:100px;
+  font-family:'Lato',sans-serif;font-weight:400;
+  word-break:break-all;text-align:center;max-width:100%;
+}
+
+/* FEATURES ROW */
+.features{
+  display:flex;justify-content:center;gap:0;
+  border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);
+  margin:0 0 16px;
+}
+.feat{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:12px 6px;border-right:1px solid var(--gold-dim);
+}
+.feat:last-child{border-right:none}
+.feat-ico{font-size:1.1rem}
+.feat-lbl{font-size:.6rem;color:var(--brown-light);letter-spacing:.5px;text-align:center;font-family:'Lato',sans-serif;text-transform:uppercase;font-weight:700}
+
+/* CARD BOTTOM */
+.card-bot{background:var(--brown);padding:14px 20px;text-align:center}
+.cb-txt{font-size:.62rem;color:rgba(250,246,238,.45);letter-spacing:1px}
+.cb-gst{font-size:.58rem;color:rgba(201,168,76,.5);margin-top:3px}
+
+/* ── DOWNLOAD BUTTON ── */
+.dl-btn{
+  margin-top:22px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:var(--brown);font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;letter-spacing:1px;
+  padding:13px 36px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,0,0,.35);
+  transition:transform .18s,box-shadow .18s;
+  display:flex;align-items:center;gap:8px;
+}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.dl-btn:active{transform:translateY(0)}
+
+/* ── INSTRUCTIONS ── */
+.steps{
+  margin-top:28px;max-width:440px;width:100%;
+  background:rgba(250,246,238,.06);border:1px solid rgba(201,168,76,.2);
+  border-radius:14px;padding:20px;
+}
+.steps-title{
+  font-family:'Playfair Display',serif;color:var(--gold-light);
+  font-size:.9rem;letter-spacing:2px;margin-bottom:14px;text-align:center;
+}
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.step:last-child{margin-bottom:0}
+.step-num{
+  width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--brown);
+  font-family:'Playfair Display',serif;font-weight:700;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.step-text{font-size:.78rem;color:rgba(250,246,238,.7);line-height:1.55;font-family:'Lato',sans-serif}
+.step-text strong{color:var(--gold-light)}
+
+/* ── SITE LINKS ── */
+.site-links{
+  margin-top:20px;text-align:center;
+  font-size:.7rem;color:rgba(250,246,238,.35);letter-spacing:.5px;
+}
+.site-links a{color:var(--gold);text-decoration:none;opacity:.8}
+.site-links a:hover{opacity:1}
+
+@media print{
+  body{background:white;padding:0}
+  .card{box-shadow:none;max-width:100%;border:1px solid #ccc}
+  .dl-btn,.steps,.page-title,.site-links{display:none!important}
+  .card-top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card-bot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="page-title">✦ &nbsp; Table QR Code &nbsp; ✦</div>
+
+<div class="card" id="printCard">
+  <div class="card-top">
+    <div class="ct-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <div class="ct-title">The Grand Bansari Hotel</div>
+    <div class="ct-sub">Pure Vegetarian Restaurant</div>
+    <div class="ct-tagline">Authentic Indian Cuisine · Surat</div>
+  </div>
+
+  <div class="gold-div">
+    <div class="gold-div-line"></div>
+    <div class="gold-div-dot">✦ SCAN MENU ✦</div>
+    <div class="gold-div-line"></div>
+  </div>
+
+  <div class="qr-wrap">
+    <div class="qr-border">
+      <div id="qrcode"></div>
+    </div>
+    <div class="scan-label">Scan to view our full menu</div>
+    <div class="url-pill" id="urlDisplay">https://the-grand-bansari-hotel.vercel.app/</div>
+  </div>
+
+  <div class="features">
+    <div class="feat"><span class="feat-ico">🌿</span><span class="feat-lbl">Pure Veg</span></div>
+    <div class="feat"><span class="feat-ico">📱</span><span class="feat-lbl">Mobile Menu</span></div>
+    <div class="feat"><span class="feat-ico">🍽️</span><span class="feat-lbl">100+ Dishes</span></div>
+    <div class="feat"><span class="feat-ico">⭐</span><span class="feat-lbl">Chef Picks</span></div>
+  </div>
+
+  <div class="card-bot">
+    <div class="cb-txt">📍 Surat, Gujarat &nbsp;|&nbsp; Pure Vegetarian · Warm Hospitality</div>
+    <div class="cb-gst">All prices subject to 5% GST Extra</div>
+  </div>
+</div>
+
+<button class="dl-btn" onclick="downloadQR()">
+  ⬇ &nbsp; Download QR Card
+</button>
+
+<div class="steps">
+  <div class="steps-title">✦ &nbsp; How to Use &nbsp; ✦</div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Download</strong> — Click the button above to save the QR card as an image</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Print</strong> — Print on thick paper or laminate it for each table</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Place</strong> — Put on every table as a table tent or frame it</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Customers scan</strong> — They point their phone camera at the QR and instantly see your beautiful digital menu!</div>
+  </div>
+</div>
+
+<div class="site-links">
+  Menu live at: <a href="https://the-grand-bansari-hotel.vercel.app/" target="_blank">the-grand-bansari-hotel.vercel.app</a>
+</div>
+
+<script>
+const URL = "https://the-grand-bansari-hotel.vercel.app/";
+
+// Generate QR code
+new QRCode(document.getElementById("qrcode"), {
+  text: URL,
+  width: 220,
+  height: 220,
+  colorDark: "#3B2A14",
+  colorLight: "#FFFFFF",
+  correctLevel: QRCode.CorrectLevel.H
+});
+
+// Download card as image using html2canvas-like approach
+function downloadQR() {
+  // Use browser print to save as PDF / image
+  const btn = document.querySelector('.dl-btn');
+  const steps = document.querySelector('.steps');
+  const siteLinks = document.querySelector('.site-links');
+  const pageTitle = document.querySelector('.page-title');
+
+  // Temporarily hide non-card elements
+  btn.style.display = 'none';
+  steps.style.display = 'none';
+  siteLinks.style.display = 'none';
+  pageTitle.style.display = 'none';
+
+  window.print();
+
+  // Restore
+  setTimeout(() => {
+    btn.style.display = '';
+    steps.style.display = '';
+    siteLinks.style.display = '';
+    pageTitle.style.display = '';
+  }, 500);
+}
+
+// Also offer direct QR image download
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (canvas) {
+      // Add a secondary download just the QR PNG button
+      const extra = document.createElement('a');
+      extra.href = canvas.toDataURL('image/png');
+      extra.download = 'bansari-hotel-qr.png';
+      extra.style.cssText = 'margin-top:10px;color:rgba(232,201,122,.6);font-size:.72rem;letter-spacing:1px;text-decoration:none;text-align:center;display:block';
+      extra.textContent = '↓ Download QR image only (PNG)';
+      document.querySelector('.dl-btn').insertAdjacentElement('afterend', extra);
+    }
+  }, 600);
+});
+</script>
+</body>
+</html>
